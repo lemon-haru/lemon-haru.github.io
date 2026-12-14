@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fdf9ea" />
+  <title>레몬 · @lemon.haru</title>
+  <meta name="description" content="단점까지 먼저 보고 고르는 쿠팡·생활템 추천 🍋" />
+  <meta property="og:title" content="레몬 · @lemon.haru" />
+  <meta property="og:description" content="유튜브 @lemons_pick · 블로그 · 12월 추천템 모음" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://lemon-haru.github.io/avatar.jpg" />
+  <style>
+    :root {
+      --bg-top: #fefcf2;
+      --bg-bot: #f9f2d8;
+      --card: #ffffff;
+      --card-hover: #fffdf4;
+      --ink: #2a2518;
+      --muted: #726a56;
+      --line: rgba(42, 37, 24, 0.08);
+      --accent: #d99b00;
+      --accent-soft: #fff5cc;
+      --shadow: 0 2px 10px rgba(42, 37, 24, 0.04), 0 1px 2px rgba(42, 37, 24, 0.05);
+      --shadow-hover: 0 8px 22px rgba(42, 37, 24, 0.08), 0 2px 6px rgba(42, 37, 24, 0.04);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      line-height: 1.5;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 36px 18px 56px;
+    }
+    .profile {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .avatar-ring {
+      display: inline-block;
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe270, #f4b400);
+      box-shadow: 0 8px 24px rgba(217, 155, 0, 0.16);
+      margin-bottom: 14px;
+    }
+    .avatar {
+      display: block;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff9e6;
+      border: 3px solid #fff;
+    }
+    .handle {
+      margin: 0 0 4px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .bio {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+    .disclosure {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 11px 14px;
+      margin: 0 0 24px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+    .disclosure .tag {
+      flex-shrink: 0;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: #8a6200;
+      font-weight: 700;
+      font-size: 11px;
+      margin-top: 1px;
+    }
+    .disclosure p { margin: 0; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 24px 2px 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-head h2::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .section-head .note {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 15px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-hover);
+      background: var(--card-hover);
+    }
+    .card:active {
+      transform: scale(0.99);
+    }
+    .ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #fbf7e6;
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+      color: var(--ink);
+    }
+    .ico svg { width: 20px; height: 20px; display: block; }
+    .card .prod-thumb {
+      width: 56px !important;
+      height: 56px !important;
+      min-width: 56px !important;
+      max-width: 56px !important;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(42, 37, 24, 0.08);
+      background: #fff;
+    }
+    .txt {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+    .arrow {
+      flex-shrink: 0;
+      font-size: 18px;
+      color: #b4aa90;
+      font-weight: 500;
+      padding-left: 4px;
+    }
+    .foot {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+      .card:hover, .card:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="profile">
+    <div class="avatar-ring">
+      <img class="avatar" src="avatar.jpg" alt="레몬 프로필" width="96" height="96" />
+    </div>
+    <h1 class="handle">레몬 · @lemon.haru</h1>
+    <p class="bio">단점까지 먼저 보고 고르는 쿠팡·생활템 추천 🍋</p>
+  </header>
+
+  <aside class="disclosure" aria-label="대가성 문구 안내">
+    <span class="tag">광고 안내</span>
+    <p>이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
+
+  <section aria-labelledby="sec-pick">
+    <div class="section-head">
+      <h2 id="sec-pick">레몬의 요즘 추천템</h2>
+      <span class="note">유튜브에 소개한 신상들</span>
+    </div>
+    <div class="cards">
+      <a class="card product" href="https://link.coupang.com/re/AFFSDP?lptag=AF4256096&subid=lemon_profile&pageKey=9402679619&itemId=27931398706" target="_blank" rel="noopener noreferrer sponsored">
+        <img class="prod-thumb" src="prod-1.jpg" alt="신지모루 Qi2.2 쿨링 3in1 맥세이프" />
+        <span class="txt">
+          <span class="title">신지모루 25W Qi2.2 쿨링 3in1 맥세이프</span>
+          <span class="sub">초고속 펠티어 냉각 · 워치 충전 위치는 살짝 확인 필요</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="card product" href="https://link.coupang.com/re/AFFSDP?lptag=AF4256096&subid=lemon_profile&pageKey=9548193865&itemId=28486695642" target="_blank" rel="noopener noreferrer sponsored">
+        <img class="prod-thumb" src="prod-2.jpg" alt="메디큐브 에이지알 부스터 프로 X2 핑크" />
+        <span class="txt">
+          <span class="title">메디큐브 에이지알 부스터 프로 X2 핑크</span>
+          <span class="sub">파우치 포함 신형 · 젤·세럼 충분히 바르고 쓰는 게 핵심</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="card product" href="https://link.coupang.com/re/AFFSDP?lptag=AF4256096&subid=lemon_profile&pageKey=7923483506&itemId=21775701088" target="_blank" rel="noopener noreferrer sponsored">
+        <img class="prod-thumb" src="prod-3.jpg" alt="닌자 블라스트 포터블 블렌더" />
+        <span class="txt">
+          <span class="title">닌자 블라스트 포터블 블렌더</span>
+          <span class="sub">휴대용 무선 믹서 · 얼음 양이 많을 땐 용량 참고</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="card product" href="https://link.coupang.com/re/AFFSDP?lptag=AF4256096&subid=lemon_profile&pageKey=7368415067&itemId=19722637357" target="_blank" rel="noopener noreferrer sponsored">
+        <img class="prod-thumb" src="prod-4.jpg" alt="로지텍 MX 애니웨어 3S 무선 마우스" />
+        <span class="txt">
+          <span class="title">로지텍 MX 애니웨어 3S 무선 마우스</span>
+          <span class="sub">무소음 클릭·유리 위 인식 · 작은 손에 쏙 맞는 크기</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="card product" href="https://link.coupang.com/re/AFFSDP?lptag=AF4256096&subid=lemon_profile&pageKey=8949531373&itemId=24595466563" target="_blank" rel="noopener noreferrer sponsored">
+        <img class="prod-thumb" src="prod-5.jpg" alt="스탠리 퀜처 프로투어 플립스트로 텀블러" />
+        <span class="txt">
+          <span class="title">스탠리 퀜처 프로투어 텀블러 887ml</span>
+          <span class="sub">샘 방지 플립 스트로 · 대용량이라 무게감은 있는 편</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="sec-channel">
+    <div class="section-head">
+      <h2 id="sec-channel">레몬 채널</h2>
+      <span class="note">영상과 할인 소식</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://www.youtube.com/@lemons_pick" target="_blank" rel="noopener noreferrer">
+        <span class="ico" aria-hidden="true">▶️</span>
+        <span class="txt">
+          <span class="title">유튜브 @lemons_pick</span>
+          <span class="sub">단점까지 솔직하게 고르는 쿠팡 추천템</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://www.instagram.com/lemon.haru" target="_blank" rel="noopener noreferrer">
+        <span class="ico" aria-hidden="true">📸</span>
+        <span class="txt">
+          <span class="title">인스타그램 @lemon.haru</span>
+          <span class="sub">일상 릴스 · 짤막한 기록</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://blog.naver.com/lemon111-" target="_blank" rel="noopener noreferrer">
+        <span class="ico" aria-hidden="true">📝</span>
+        <span class="txt">
+          <span class="title">네이버 블로그 · 레몬딜</span>
+          <span class="sub">쿠팡 역대가·최대할인 정리</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://lemondeal.tistory.com/" target="_blank" rel="noopener noreferrer">
+        <span class="ico" aria-hidden="true">🍋</span>
+        <span class="txt">
+          <span class="title">티스토리 · 생활절약 기록장</span>
+          <span class="sub">지원금·생활 절약 정보 모음</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://t.me/maxdiscount_kr" target="_blank" rel="noopener noreferrer">
+        <span class="ico" aria-hidden="true">📢</span>
+        <span class="txt">
+          <span class="title">텔레그램 역대가 핫딜방</span>
+          <span class="sub">가격 내려간 것만 골라 올림</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>레몬 · @lemon.haru</span>
+    <span>문의는 유튜브·블로그로 주세요.</span>
+  </footer>
+
+</main>
+</body>
+</html>
