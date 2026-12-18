@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 연말정산 신용카드 소득공제 계산기</title>
+<meta name="description" content="총급여와 카드 사용액을 넣으면 예상 소득공제액과 줄어드는 세금을 바로 계산합니다.">
+<style>body{margin:0;background:#f6f8f7}.back{max-width:640px;margin:0 auto;padding:12px 16px 0;font:14px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}.back a{color:#0f6b52}</style>
+</head><body>
+<p class="back"><a href="../">← 처음으로</a></p>
+<div id="ccd">
+<style>
+#ccd{--ink:#17231f;--sub:#56655f;--line:#d5ded9;--paper:#f6f8f7;--card:#fff;--accent:#0f6b52;--warn:#9a4b00;color-scheme:light;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;padding:24px 16px;word-break:keep-all;text-align:left}
+#ccd *{box-sizing:border-box;margin:0;padding:0}
+#ccd .wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+#ccd h2{font-size:23px;line-height:1.35;border:0;background:none;color:var(--ink)}
+#ccd h3{font-size:16px;border:0;background:none;color:var(--ink);margin-bottom:8px}
+#ccd .sub{color:var(--sub);font-size:14px}
+#ccd .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+#ccd label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;font-size:15px}
+#ccd label span{flex:1;min-width:0}
+#ccd label small{display:block;color:var(--sub);font-size:12px}
+#ccd .in{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--sub)}
+#ccd input,#ccd select{width:112px;height:40px;border:1px solid var(--line);border-radius:6px;padding:0 10px;font-size:16px;text-align:right;background:#fff;color:var(--ink)}
+#ccd input:focus,#ccd select:focus{outline:2px solid var(--accent);outline-offset:1px}
+#ccd .result{border:2px solid var(--accent)}
+#ccd .big{font-size:34px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+#ccd .tip{margin-top:8px;font-size:14px;color:var(--warn)}
+#ccd table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:12px 0 0}
+#ccd td{border:0;border-top:1px solid var(--line);padding:7px 0;background:none;color:var(--ink)}
+#ccd td+td{text-align:right;white-space:nowrap;padding-left:12px}
+#ccd ul{padding-left:18px;font-size:14px;color:var(--sub)}
+#ccd a{color:var(--accent)}
+</style>
+<div class="wrap">
+<div>
+<h2>2026 연말정산 신용카드 소득공제 계산기</h2>
+<p class="sub">2026년 1월~12월 사용분(2027년 초 정산) 기준. 금액은 <b>만원</b> 단위로 넣으세요. 처음 보이는 숫자는 예시입니다.</p>
+</div>
+<div class="box">
+<h3>내 정보</h3>
+<label><span>총급여<small>연봉에서 비과세를 뺀 금액</small></span><span class="in" style="flex:none"><input id="ccd-salary" inputmode="decimal" value="5000">만원</span></label>
+<label><span>공제 대상 자녀·손자녀<small>내가 기본공제를 받는 20세 이하(장애인은 나이 무관)</small></span><span class="in" style="flex:none"><select id="ccd-kids"><option value="0">없음</option><option value="1">1명</option><option value="2">2명 이상</option></select></span></label>
+<label><span>적용 세율<small>과세표준 구간. 모르면 15% 그대로</small></span><span class="in" style="flex:none"><select id="ccd-rate"><option value="6">6%</option><option value="15" selected>15%</option><option value="24">24%</option><option value="35">35%</option><option value="38">38%</option><option value="40">40%</option><option value="42">42%</option><option value="45">45%</option></select></span></label>
+</div>
+<div class="box">
+<h3>올해 사용액</h3>
+<p class="sub">겹치지 않게 나눠 넣으세요. 전통시장·대중교통·문화비로 쓴 돈은 카드 칸에서 빼야 합니다.</p>
+<label><span>신용카드</span><span class="in"><input id="ccd-credit" inputmode="decimal" value="1500">만원</span></label>
+<label><span>체크카드·현금영수증<small>직불·선불카드 포함</small></span><span class="in"><input id="ccd-debit" inputmode="decimal" value="700">만원</span></label>
+<label><span>전통시장</span><span class="in"><input id="ccd-market" inputmode="decimal" value="100">만원</span></label>
+<label><span>대중교통<small>택시·항공은 제외</small></span><span class="in"><input id="ccd-transit" inputmode="decimal" value="100">만원</span></label>
+<label><span>문화비를 신용카드로<small>도서·신문·공연·박물관·영화·헬스장·수영장</small></span><span class="in"><input id="ccd-cultureC" inputmode="decimal" value="0">만원</span></label>
+<label><span>문화비를 체크·현금으로</span><span class="in"><input id="ccd-cultureD" inputmode="decimal" value="0">만원</span></label>
+</div>
+<div class="box result" aria-live="polite">
+<p class="sub">예상 소득공제액</p>
+<p class="big" id="ccd-total"></p>
+<p>줄어드는 세금 약 <b id="ccd-tax"></b> <span class="sub">(지방소득세 포함)</span></p>
+<p class="tip" id="ccd-tip"></p>
+<table><tbody id="ccd-rows"></tbody></table>
+</div>
+<div class="box">
+<h3>꼭 확인하세요</h3>
+<ul>
+<li>공제액은 돌려받는 돈이 아니라 세금을 매기는 소득에서 빼는 금액입니다.</li>
+<li>줄어드는 세금은 고른 세율을 곱한 어림값입니다. 세율 구간이 바뀌거나 이미 낼 세금이 없으면 실제와 다릅니다.</li>
+<li>세금·공과금, 아파트 관리비, 통신비, 보험료, 해외 사용액, 새 차 구입비 등은 사용액에서 빼세요. 중고차는 구입금액의 10%만 들어갑니다.</li>
+<li>배우자와 부모·자녀 사용액은 소득 등 요건을 갖춘 경우에만 합칠 수 있습니다.</li>
+<li>문화비 30% 공제는 총급여 7,000만원 이하만 해당합니다. 초과하면 결제수단 공제율을 적용합니다.</li>
+<li>최종 금액은 <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a> 연말정산 자료로 확인하세요.</li>
+</ul>
+<p class="sub" style="margin-top:8px">근거: 조세특례제한법 제126조의2 (2025.12.23. 개정 반영). 2026.12.16. 확인.</p>
+</div>
+</div>
+<script>
+(function(){
+function calc(v){
+var low=v.salary<=7000,min=v.salary*0.25;
+var culture=low?v.cultureC+v.cultureD:0;
+var credit=v.credit+(low?0:v.cultureC),debit=v.debit+(low?0:v.cultureD);
+var used=credit+debit+v.market+v.transit+culture;
+var base=(low?[300,350,400]:[250,275,300])[v.kids];
+var r={min:min,used:used,base:base,basic:0,extra:0,total:0,raw:0};
+if(v.salary<=0||used<=min)return r;
+var gross=credit*0.15+(debit+culture)*0.3+(v.market+v.transit)*0.4,cut;
+if(min<=credit)cut=min*0.15;
+else if(min<=credit+debit+culture)cut=credit*0.15+(min-credit)*0.3;
+else cut=credit*0.15+(debit+culture)*0.3+(min-credit-debit-culture)*0.4;
+r.raw=Math.max(0,gross-cut);
+r.basic=Math.min(r.raw,base);
+var pool=Math.min((v.market+v.transit)*0.4+culture*0.3,low?300:200);
+r.extra=Math.min(r.raw-r.basic,pool);
+r.total=r.basic+r.extra;
+return r;
+}
+if(typeof document==="undefined"){module.exports=calc;return;}
+var root=document.getElementById("ccd");
+function el(id){return root.querySelector("#ccd-"+id);}
+function won(m){return Math.round(m*10000).toLocaleString("ko-KR")+"원";}
+function num(id){var n=parseFloat(el(id).value.replace(/,/g,""));return n>0?n:0;}
+function run(){
+var v={kids:+el("kids").value};
+["salary","credit","debit","market","transit","cultureC","cultureD"].forEach(function(k){v[k]=num(k);});
+var r=calc(v);
+el("total").textContent=won(r.total);
+el("tax").textContent=won(r.total*el("rate").value/100*1.1);
+var tip="";
+if(!v.salary)tip="총급여를 넣어 주세요.";
+else if(r.used<=r.min)tip="공제 문턱까지 "+won(r.min-r.used)+" 남았습니다. 문턱을 넘긴 금액부터 공제됩니다.";
+else if(r.raw>r.total)tip="한도를 채웠습니다. 한도 때문에 "+won(r.raw-r.total)+"은 공제되지 않습니다.";
+else if(r.raw<r.base)tip="기본 한도까지 "+won(r.base-r.raw)+" 남았습니다. 체크카드·현금영수증이면 약 "+won((r.base-r.raw)/0.3)+"을 더 써야 채웁니다. 공제만 보고 더 쓰면 손해입니다.";
+else tip="기본 한도를 넘겨 전통시장·대중교통 등의 추가 한도를 쓰고 있습니다.";
+el("tip").textContent=tip;
+el("rows").innerHTML=[["공제 문턱 (총급여의 25%)",r.min],["인정 사용액 합계",r.used],["기본 한도",r.base],["기본 한도 안 공제",r.basic],["추가 한도 공제",r.extra]].map(function(x){return "<tr><td>"+x[0]+"</td><td>"+won(x[1])+"</td></tr>";}).join("");
+}
+root.addEventListener("input",run);root.addEventListener("change",run);run();
+})();
+</script>
+</div>
+
+</body></html>
