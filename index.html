@@ -17,13 +17,17 @@
   <style>
     /* ============================================================
        레몬하루 · 자취 가성비 꿀템 & OOTD
-       에디토리얼 매거진 × 워밍 벤토 그리드 (2026)
+       Butter-cream editorial shop (2026.12 리디자인)
+       · 히어로: 프로필 + 5채널 균형 그리드 + 기록 원칙 3칩 슬림 바
+       · 상품: 오늘의 PICK 대표 카드 + 1:1 웜 배경 통일 그리드
        ============================================================ */
 
     :root {
       --paper: #FBF5E6;
       --paper-2: #F6EDD6;
       --cream: #FFFDF7;
+      --warm: #FBF2DC;
+      --warm-2: #F6E9CB;
       --ink: #17150F;
       --ink-2: #3C372A;
       --muted: #7A7160;
@@ -32,13 +36,15 @@
       --lemon-ink: #7C5A00;
       --line: rgba(23, 21, 15, 0.10);
       --line-2: rgba(23, 21, 15, 0.06);
-      --glass: rgba(255, 253, 247, 0.72);
-      --shadow-sm: 0 1px 2px rgba(23, 21, 15, 0.05), 0 10px 24px -18px rgba(23, 21, 15, 0.45);
-      --shadow-lg: 0 2px 4px rgba(23, 21, 15, 0.04), 0 28px 52px -30px rgba(23, 21, 15, 0.5);
-      --r-lg: 28px;
+      --glass: rgba(255, 253, 247, 0.78);
+      --shadow-xs: 0 1px 2px rgba(23, 21, 15, 0.04);
+      --shadow-sm: 0 1px 2px rgba(23, 21, 15, 0.05), 0 8px 20px -16px rgba(23, 21, 15, 0.42);
+      --shadow-md: 0 1px 2px rgba(23, 21, 15, 0.05), 0 18px 34px -24px rgba(23, 21, 15, 0.40);
+      --shadow-lg: 0 2px 4px rgba(23, 21, 15, 0.05), 0 30px 54px -30px rgba(23, 21, 15, 0.48);
+      --r-lg: 26px;
       --r: 20px;
       --r-sm: 14px;
-      --max: 1180px;
+      --max: 1160px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Pretendard Variable", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -114,17 +120,18 @@
     .kicker {
       margin: 0;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--muted);
+      white-space: nowrap;
     }
     .kicker .dot {
       display: inline-block;
       width: 5px;
       height: 5px;
-      margin: 0 7px 2px 0;
+      margin: 0 6px 2px 0;
       border-radius: 50%;
       background: var(--lemon);
     }
@@ -134,7 +141,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(253, 248, 236, 0.74);
+      background: rgba(253, 248, 236, 0.80);
       -webkit-backdrop-filter: blur(16px) saturate(160%);
       backdrop-filter: blur(16px) saturate(160%);
       border-bottom: 1px solid var(--line);
@@ -144,14 +151,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      height: 60px;
+      height: 52px;
     }
     .brandmark {
       display: inline-flex;
       align-items: center;
       gap: 9px;
       font-weight: 900;
-      font-size: 14px;
+      font-size: 13.5px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       text-decoration: none;
@@ -179,12 +186,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border: 1px solid var(--line);
       border-radius: 999px;
       background: rgba(255, 253, 247, 0.7);
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       letter-spacing: 0.1em;
       color: var(--ink-2);
@@ -192,12 +199,9 @@
     }
     .mast-tag b { color: var(--lemon-ink); font-weight: 800; }
 
-    /* ---------- 히어로 ---------- */
+    /* ---------- 히어로 (슬림 1패널) ---------- */
     .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
-      padding: clamp(22px, 4vw, 46px) 0 0;
+      padding: clamp(10px, 1.6vw, 16px) 0 0;
     }
 
     .panel {
@@ -205,44 +209,48 @@
       background: var(--glass);
       border: 1px solid var(--line);
       border-radius: var(--r-lg);
-      box-shadow: var(--shadow-sm);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-md);
       overflow: hidden;
     }
 
     .profile {
-      padding: clamp(20px, 3.2vw, 34px);
+      padding: clamp(14px, 1.8vw, 20px) clamp(15px, 2vw, 24px);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: clamp(8px, 1.1vw, 12px);
+      background: linear-gradient(180deg, rgba(255, 254, 249, 0.92) 0%, rgba(255, 248, 229, 0.82) 100%);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
     }
     .profile::before {
       content: "";
       position: absolute;
-      width: 320px;
-      height: 320px;
-      right: -140px;
-      top: -170px;
+      width: 420px;
+      height: 420px;
+      right: -160px;
+      top: -230px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(246, 198, 23, 0.30) 0%, rgba(246, 198, 23, 0) 68%);
+      background: radial-gradient(circle, rgba(246, 198, 23, 0.26) 0%, rgba(246, 198, 23, 0) 68%);
       pointer-events: none;
     }
 
     .profile-top {
-      display: flex;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "avatar id" "body body";
       align-items: center;
-      gap: clamp(14px, 2.2vw, 22px);
+      gap: 6px 12px;
     }
     .avatar-wrap {
+      grid-area: avatar;
       position: relative;
       flex: 0 0 auto;
-      width: clamp(80px, 10vw, 110px);
+      width: 48px;
       aspect-ratio: 1 / 1;
-      padding: 3px;
+      padding: 2px;
       border-radius: 50%;
       background: conic-gradient(from 200deg, #FFE888, #F6C617, #FFD34D, #E9A800, #FFE888);
-      box-shadow: 0 16px 30px -18px rgba(170, 120, 0, 0.7);
+      box-shadow: 0 12px 22px -14px rgba(170, 120, 0, 0.7);
     }
     .avatar {
       display: block;
@@ -250,208 +258,224 @@
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid var(--cream);
+      border: 2px solid var(--cream);
       background: #FFF6DA;
     }
 
-    .profile-id { min-width: 0; }
-    .profile-id .kicker { margin-bottom: 6px; }
+    .profile-id { grid-area: id; min-width: 0; }
+    .profile-id .kicker { margin-bottom: 3px; }
     .hero-name {
       margin: 0;
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 2px 9px;
-      font-size: clamp(28px, 4.4vw, 46px);
+      gap: 0 7px;
+      font-size: clamp(23px, 3vw, 33px);
       font-weight: 900;
       letter-spacing: -0.045em;
-      line-height: 1.02;
+      line-height: 1.04;
       color: var(--ink);
     }
     .hero-name .at {
       font-family: var(--font-mono);
-      font-size: clamp(11px, 1.1vw, 13.5px);
+      font-size: clamp(10.5px, 0.9vw, 12px);
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: 0;
       color: var(--lemon-ink);
       white-space: nowrap;
     }
-    .hero-name .sep { color: var(--muted); font-weight: 500; margin: 0 2px; }
+    .hero-name .sep { color: var(--muted); font-weight: 500; }
 
-    .profile-body { display: flex; flex-direction: column; gap: 7px; }
+    .profile-body {
+      grid-area: body;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
     .bio {
       margin: 0;
-      font-size: clamp(15px, 1.35vw, 17.5px);
+      font-size: clamp(13px, 1.1vw, 14.5px);
       font-weight: 600;
-      line-height: 1.55;
+      line-height: 1.5;
       letter-spacing: -0.015em;
       color: var(--ink-2);
     }
     .bio-sub {
       margin: 0;
-      font-size: clamp(12.5px, 1.05vw, 13.5px);
+      font-size: clamp(11px, 0.9vw, 12px);
       color: var(--muted);
       letter-spacing: -0.01em;
     }
 
+    /* 5채널 균형 그리드 (Linktree급) */
+    .link-grid { display: block; }
     .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
       margin: 0;
       padding: 0;
       list-style: none;
     }
+    .badges li { display: flex; min-width: 0; }
     .badge {
-      display: inline-flex;
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 5px;
-      padding: 6px 10px 6px 8px;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 2px 6px;
       border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.62);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.66);
       color: var(--ink-2);
       text-decoration: none;
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.2;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .badge .ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background: linear-gradient(160deg, #FFFBF0 0%, #F9EBC8 100%);
+      border: 1px solid var(--line-2);
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease), color 0.25s var(--ease);
+      line-height: 1;
     }
-    .badge .ico { font-size: 11px; line-height: 1; }
-    .badge .handle { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; color: var(--muted); }
-    @media (hover: hover) {
-      .badge:hover { background: var(--ink); border-color: var(--ink); color: #FFF8E4; transform: translateY(-1px); }
-      .badge:hover .handle { color: rgba(255, 248, 228, 0.72); }
-    }
-
-    .note-line {
-      margin: auto 0 0;
-      padding-top: 14px;
-      border-top: 1px solid var(--line-2);
-      font-size: 11.5px;
-      line-height: 1.6;
+    .badge .txt { display: flex; flex-direction: column; min-width: 0; align-items: center; }
+    .badge .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .badge .handle {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
-    .note-line a { color: var(--ink-2); text-underline-offset: 3px; }
+    .badge.primary {
+      background: linear-gradient(150deg, #FFFDF2 0%, #FFF2C2 100%);
+      border-color: rgba(246, 198, 23, 0.55);
+    }
+    .badge.primary .ico { background: #FFF7D6; }
+    @media (hover: hover) {
+      .badge:hover { background: var(--ink); border-color: var(--ink); color: #FFF8E4; transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+      .badge:hover .ico { background: rgba(255, 248, 228, 0.12); border-color: rgba(255, 248, 228, 0.18); }
+      .badge:hover .handle { color: rgba(255, 248, 228, 0.68); }
+    }
 
-    /* 원칙 카드 */
-    .principles {
-      padding: clamp(20px, 3vw, 30px);
+    /* 기록 원칙 3칩 슬림 바 */
+    .principles-bar {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-      background:
-        linear-gradient(180deg, rgba(255, 253, 247, 0.8) 0%, rgba(255, 246, 218, 0.72) 100%);
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line-2);
     }
-    .principles h2 {
-      margin: 0;
-      font-size: clamp(17px, 1.8vw, 21px);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-    }
-    .principles h2 span { color: var(--lemon-ink); }
-    .principles ol {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
+    .principles-head { display: none; }
+    .principles-bar ol {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      flex: 1 1 100%;
       margin: 0;
       padding: 0;
       list-style: none;
     }
-    .principles li {
+    .principles-bar li {
       display: flex;
       align-items: baseline;
-      gap: 12px;
-      padding: 11px 0;
-      border-bottom: 1px dashed var(--line);
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink-2);
-      letter-spacing: -0.01em;
-    }
-    .principles li b {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--lemon-ink);
-      letter-spacing: 0.06em;
-    }
-    .principles li:last-child { border-bottom: 0; }
-    .mini-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .mini-stats div {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      padding: 11px 13px;
+      gap: 4px;
+      padding: 5px 6px;
       border: 1px solid var(--line);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.58);
-    }
-    .mini-stats b {
-      font-family: var(--font-mono);
-      font-size: 19px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.6);
+      font-size: 10px;
       font-weight: 700;
+      line-height: 1.35;
       letter-spacing: -0.02em;
-      color: var(--ink);
-      line-height: 1.2;
+      color: var(--ink-2);
     }
-    .mini-stats span {
+    .principles-bar li b {
+      flex: 0 0 auto;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--lemon-ink);
+      letter-spacing: 0.02em;
+    }
+    .hero-stats { display: none; }
+
+    .note-line {
+      margin: 0;
       font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
+      line-height: 1.55;
       color: var(--muted);
+      letter-spacing: -0.005em;
     }
-    .principles .small {
-      margin: auto 0 0;
-      padding-top: 4px;
-      font-size: 11.5px;
-      line-height: 1.65;
-      color: var(--muted);
-    }
-    .principles .small b { color: var(--ink-2); }
+    .note-line a { color: var(--ink-2); text-underline-offset: 3px; white-space: nowrap; }
 
     /* ---------- 섹션 헤드 ---------- */
-    .section { padding-top: clamp(34px, 5vw, 62px); scroll-margin-top: 72px; }
+    .section { padding-top: clamp(14px, 2.2vw, 26px); scroll-margin-top: 68px; }
     .sec-head {
       display: flex;
-      align-items: flex-end;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 10px;
     }
-    .sec-head .titles { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+    .sec-head .titles {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 2px 10px;
+      min-width: 0;
+    }
     .sec-title {
       margin: 0;
-      font-size: clamp(22px, 2.9vw, 34px);
+      font-size: clamp(20px, 2.2vw, 28px);
       font-weight: 900;
       letter-spacing: -0.04em;
-      line-height: 1.1;
+      line-height: 1.15;
     }
     .sec-note {
+      display: none;
       flex: 0 0 auto;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--muted);
       letter-spacing: -0.01em;
-      padding-bottom: 3px;
+      padding-bottom: 2px;
     }
 
     /* ---------- 툴바: 칩 + 검색 ---------- */
     .toolbar {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 6px;
+      margin-bottom: 8px;
     }
     .chips {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding: 2px 2px 6px;
+      padding: 2px 2px 4px;
       margin: -2px -2px 0;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
@@ -464,14 +488,14 @@
       flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 9px 14px;
+      gap: 6px;
+      padding: 7px 12px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.62);
       color: var(--ink-2);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       letter-spacing: -0.01em;
       cursor: pointer;
@@ -481,7 +505,7 @@
     }
     .chip .n {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       color: var(--muted);
       letter-spacing: 0.02em;
@@ -500,19 +524,19 @@
     .search {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 11px 15px;
-      background: rgba(255, 255, 255, 0.76);
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.78);
       border: 1px solid var(--line);
       border-radius: 999px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
       transition: box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
     }
     .search:focus-within {
       border-color: rgba(124, 90, 0, 0.45);
       box-shadow: 0 0 0 4px rgba(246, 198, 23, 0.22);
     }
-    .search svg { flex: 0 0 auto; width: 16px; height: 16px; color: var(--muted); }
+    .search svg { flex: 0 0 auto; width: 15px; height: 15px; color: var(--muted); }
     .search input {
       flex: 1 1 auto;
       min-width: 0;
@@ -520,7 +544,7 @@
       background: none;
       outline: none;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink);
       letter-spacing: -0.01em;
@@ -550,9 +574,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin: 0 2px 12px;
+      margin: 0 2px 10px;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -564,7 +588,7 @@
     .cards {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
+      gap: 10px;
     }
 
     .card {
@@ -575,24 +599,26 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* 모바일: 가로형 컴팩트 리스트 카드 (1:1 썸네일 + 텍스트) */
     .card.product {
-      flex-direction: column;
-      gap: 0;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 11px;
       padding: 10px;
-      background: linear-gradient(180deg, #FFFEF9 0%, #FFFDF4 100%);
+      background: linear-gradient(180deg, #FFFEFB 0%, #FFFCF4 100%);
       border: 1px solid var(--line);
-      border-radius: var(--r);
+      border-radius: 18px;
       box-shadow: var(--shadow-sm);
       overflow: hidden;
       transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
     }
     @media (hover: hover) {
       .card.product:hover {
-        transform: translateY(-5px);
+        transform: translateY(-4px);
         box-shadow: var(--shadow-lg);
         border-color: rgba(23, 21, 15, 0.16);
       }
-      .card.product:hover .prod-thumb { transform: scale(1.045); }
+      .card.product:hover .prod-thumb { transform: scale(1.04); }
       .card.product:hover .cta .cta-ico { transform: translate(2px, -2px); }
     }
     .card.product:active { transform: scale(0.995); }
@@ -600,42 +626,46 @@
     .card.product .thumb {
       position: relative;
       display: block;
-      flex: 0 0 auto;
-      width: 100%;
+      align-self: flex-start;
+      flex: 0 0 104px;
+      width: 104px;
       aspect-ratio: 1 / 1;
-      border-radius: calc(var(--r) - 8px);
+      border-radius: 12px;
       overflow: hidden;
-      background: #FFFFFF;
+      background: linear-gradient(160deg, #FFFEF9 0%, var(--warm) 100%);
       border: 1px solid var(--line-2);
     }
     .card.product .prod-thumb {
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transition: transform 0.65s var(--ease);
+      object-fit: contain;
+      transition: transform 0.6s var(--ease);
     }
-    /* 자동화 루틴이 넣는 카드는 img가 카드 바로 아래에 온다 — 같은 모양으로 처리 */
+    /* 자동화 루틴이 .thumb 없이 img를 카드 바로 아래에 넣어도 같은 모양으로 처리 */
     .card.product > img.prod-thumb {
+      align-self: flex-start;
+      flex: 0 0 104px;
+      width: 104px;
       aspect-ratio: 1 / 1;
-      border-radius: calc(var(--r) - 8px);
+      border-radius: 12px;
       border: 1px solid var(--line-2);
-      background: #FFFFFF;
-      margin-bottom: 12px;
+      background: linear-gradient(160deg, #FFFEF9 0%, var(--warm) 100%);
+      object-fit: contain;
     }
 
     .card.product .tag {
       position: absolute;
-      left: 10px;
-      bottom: 10px;
-      padding: 4px 9px;
+      left: 6px;
+      top: 6px;
+      padding: 3px 7px;
       border-radius: 999px;
       background: rgba(23, 21, 15, 0.82);
       color: #FFF7DF;
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 8.5px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       -webkit-backdrop-filter: blur(6px);
       backdrop-filter: blur(6px);
@@ -644,19 +674,19 @@
     .card.product .txt {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 5px;
       flex: 1 1 auto;
-      padding: 13px 6px 8px;
       min-width: 0;
+      padding: 1px 2px 1px 0;
     }
     .card.product .title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
-      line-height: 1.36;
+      line-height: 1.34;
       letter-spacing: -0.025em;
       color: var(--ink);
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -664,33 +694,40 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 7px;
-      min-height: 22px;
+      gap: 4px 6px;
+      min-height: 20px;
     }
     .card.product .price {
       font-family: var(--font-mono);
       font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.04em;
       color: var(--ink);
+      white-space: nowrap;
     }
     .card.product .spec {
       display: inline-flex;
       align-items: center;
-      padding: 3px 9px;
+      padding: 2px 7px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.7);
-      font-size: 10.5px;
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 9.5px;
       font-weight: 600;
       color: var(--muted);
       letter-spacing: -0.01em;
     }
+    /* 단점 한 줄: 솔직 고지 콜아웃 */
     .card.product .sub {
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--ink-2);
       letter-spacing: -0.01em;
+      background: rgba(246, 198, 23, 0.11);
+      border-left: 3px solid var(--lemon);
+      border-radius: 0 8px 8px 0;
+      padding: 4px 8px;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
@@ -700,56 +737,56 @@
     .card.product .txt::after {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       margin-top: auto;
-      padding-top: 11px;
-      border-top: 1px solid var(--line-2);
+      padding-top: 2px;
+      border-top: 0;
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: -0.01em;
       color: var(--ink);
     }
-    .card.product .txt::after {
-      content: "쿠팡에서 보기";
-      padding-top: 11px;
-    }
+    .card.product .txt::after { content: "쿠팡에서 보기"; }
     .card.product .cta .cta-ico {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--lemon-ink);
       transition: transform 0.3s var(--ease);
     }
-    /* 내가 쓴 카드에 .cta가 있으면 자동 보조 문구는 나오지 않는다 */
     .card.product:has(.cta) .txt::after { content: none; display: none; }
-    /* 자동화 카드의 화살표는 CTA로 대체 */
     .card.product > .arrow { display: none; }
 
     /* 오늘의 PICK = 목록의 첫 카드 (자동 삽입 카드도 자동으로 승계) */
     .card.product:first-of-type::before {
       content: "오늘의 PICK";
       position: absolute;
-      top: 20px;
-      left: 20px;
+      top: 14px;
+      left: 14px;
       z-index: 3;
-      padding: 6px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--lemon);
       color: #3B2C00;
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 900;
-      letter-spacing: 0.02em;
-      box-shadow: 0 8px 18px -8px rgba(160, 110, 0, 0.75);
+      letter-spacing: 0.01em;
+      box-shadow: 0 8px 16px -8px rgba(160, 110, 0, 0.75);
     }
-    .card.product:first-of-type .tag { left: auto; right: 10px; }
+    .card.product:first-of-type .tag { left: auto; right: 5px; top: auto; bottom: 5px; }
 
     /* ---------- 채널 ---------- */
+    .grid-channels {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
     .card.channel {
       align-items: center;
-      gap: 13px;
-      padding: 15px 16px;
+      gap: 12px;
+      padding: 12px 14px;
       background: rgba(255, 253, 247, 0.82);
       border: 1px solid var(--line);
-      border-radius: var(--r);
+      border-radius: 18px;
       box-shadow: var(--shadow-sm);
       transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s var(--ease);
     }
@@ -766,12 +803,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: linear-gradient(160deg, #FFFBEC 0%, #FDF3D6 100%);
       border: 1px solid var(--line);
-      font-size: 19px;
+      font-size: 17px;
       line-height: 1;
     }
     .card.channel .txt {
@@ -782,7 +819,7 @@
       min-width: 0;
     }
     .card.channel .title {
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--ink);
@@ -791,7 +828,7 @@
       text-overflow: ellipsis;
     }
     .card.channel .sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
       letter-spacing: -0.01em;
       white-space: nowrap;
@@ -816,17 +853,22 @@
       background: rgba(255, 248, 228, 0.08);
       border-color: rgba(255, 248, 228, 0.16);
     }
+    .card.channel.accent {
+      border-color: rgba(246, 198, 23, 0.55);
+      background: linear-gradient(150deg, #FFFDF2 0%, #FFF3CB 100%);
+    }
+    .card.channel.accent .ico { background: #FFF7D8; }
 
     /* ---------- 빈 상태 ---------- */
     .empty {
       margin: 6px 0 0;
-      padding: 34px 22px;
+      padding: 30px 22px;
       text-align: center;
       background: rgba(255, 253, 247, 0.7);
       border: 1px dashed rgba(23, 21, 15, 0.18);
       border-radius: var(--r);
     }
-    .empty p { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+    .empty p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
     .empty button {
       padding: 9px 18px;
       border: 0;
@@ -840,21 +882,21 @@
     }
 
     .grid-note {
-      margin: 16px 2px 0;
-      font-size: 11.5px;
+      margin: 14px 2px 0;
+      font-size: 11px;
       line-height: 1.6;
       color: var(--muted);
     }
 
     /* ---------- 푸터 ---------- */
     .foot {
-      padding: clamp(38px, 5vw, 64px) 0 40px;
+      padding: clamp(28px, 4vw, 48px) 0 32px;
     }
     .notice {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding: clamp(18px, 2.6vw, 26px);
+      padding: clamp(16px, 2.2vw, 22px);
       background: rgba(255, 253, 247, 0.78);
       border: 1px solid var(--line);
       border-radius: var(--r);
@@ -884,8 +926,8 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-top: 20px;
-      padding-top: 18px;
+      margin-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid var(--line);
       font-size: 11.5px;
       color: var(--muted);
@@ -942,118 +984,196 @@
     /* ---------- 진입 모션 ---------- */
     .js .reveal {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(14px);
     }
     .js .reveal.in {
       opacity: 1;
       transform: none;
-      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
     }
 
     /* ---------- 반응형 ---------- */
     @media (min-width: 620px) {
-      .mast-inner { height: 64px; }
+      .mast-inner { height: 56px; }
       .mast-meta { display: inline-flex; }
-      .toolbar { flex-direction: row; align-items: center; justify-content: space-between; gap: 18px; }
+      .sec-note { display: inline; }
+      .sec-head { margin-bottom: 12px; }
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 8px;
+      }
       .chips { padding-bottom: 2px; margin-bottom: 0; }
-      .search { flex: 0 1 300px; }
-      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .search { flex: 0 1 280px; padding: 9px 15px; }
+      .search input { font-size: 13.5px; }
+      .chip { padding: 8px 14px; font-size: 13px; }
+      .note-line { font-size: 11px; }
+      .grid-note { font-size: 11.5px; }
 
-      /* 오늘의 PICK: 가로형 대표 벤토 카드 */
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .card.product { flex-direction: column; gap: 0; padding: 10px; border-radius: var(--r); }
+      .card.product .thumb { flex: 0 0 auto; width: 100%; aspect-ratio: 1 / 1; border-radius: calc(var(--r) - 7px); }
+      .card.product > img.prod-thumb { flex: 0 0 auto; width: 100%; aspect-ratio: 1 / 1; border-radius: calc(var(--r) - 7px); }
+      .card.product .tag { left: 10px; top: auto; bottom: 10px; font-size: 9.5px; padding: 4px 9px; }
+      .card.product .txt { padding: 12px 6px 6px; gap: 8px; }
+      .card.product .title { font-size: 15px; }
+      .card.product .price { font-size: 17px; }
+      .card.product .spec { font-size: 10.5px; padding: 3px 9px; }
+      .card.product .sub { font-size: 12px; padding: 6px 9px; }
+      .card.product .cta,
+      .card.product .txt::after { padding-top: 8px; border-top: 1px solid var(--line-2); font-size: 12px; }
+
+      /* 오늘의 PICK: 가로형 대표 카드 */
       .card.product:first-of-type {
         grid-column: 1 / -1;
         flex-direction: row;
-        align-items: stretch;
-        gap: clamp(16px, 2.6vw, 34px);
-        padding: clamp(12px, 1.6vw, 18px);
+        align-items: center;
+        gap: clamp(16px, 2.4vw, 30px);
+        padding: clamp(12px, 1.4vw, 16px);
       }
-      .card.product:first-of-type::before { top: 26px; left: 28px; }
+      .card.product:first-of-type::before {
+        top: 14px;
+        left: 14px;
+        padding: 5px 11px;
+        font-size: 10px;
+      }
       .card.product:first-of-type .thumb {
-        flex: 0 0 45%;
-        max-width: 45%;
-        aspect-ratio: auto;
-        min-height: 320px;
-      }
-      .card.product:first-of-type .prod-thumb { position: absolute; inset: 0; width: 100%; height: 100%; }
-      .card.product:first-of-type > img.prod-thumb {
-        position: static;
-        flex: 0 0 45%;
-        max-width: 45%;
-        height: auto;
-        aspect-ratio: 4 / 3;
-        margin-bottom: 0;
+        align-self: center;
+        flex: 0 0 clamp(190px, 22vw, 250px);
+        width: clamp(190px, 22vw, 250px);
+        aspect-ratio: 1 / 1;
         border-radius: calc(var(--r) - 6px);
       }
+      .card.product:first-of-type > img.prod-thumb {
+        align-self: center;
+        flex: 0 0 clamp(190px, 22vw, 250px);
+        width: clamp(190px, 22vw, 250px);
+        aspect-ratio: 1 / 1;
+        border-radius: calc(var(--r) - 6px);
+      }
+      .card.product:first-of-type .tag { left: auto; right: 10px; top: auto; bottom: 10px; }
       .card.product:first-of-type .txt {
         justify-content: center;
-        gap: 13px;
-        padding: clamp(8px, 1.8vw, 22px) clamp(4px, 1.4vw, 18px);
+        gap: 10px;
+        padding: 4px clamp(4px, 1.2vw, 14px) 4px 0;
       }
-      .card.product:first-of-type .title {
-        font-size: clamp(20px, 2.3vw, 30px);
-        line-height: 1.28;
-        -webkit-line-clamp: 3;
-      }
-      .card.product:first-of-type .price { font-size: clamp(21px, 2.4vw, 29px); }
-      .card.product:first-of-type .spec { font-size: 11.5px; padding: 4px 11px; }
-      .card.product:first-of-type .sub { font-size: 13.5px; max-width: 44ch; -webkit-line-clamp: 2; }
+      .card.product:first-of-type .title { font-size: clamp(19px, 2vw, 27px); line-height: 1.25; -webkit-line-clamp: 2; }
+      .card.product:first-of-type .price { font-size: clamp(19px, 2.1vw, 26px); letter-spacing: -0.045em; }
+      .card.product:first-of-type .spec { font-size: 11px; padding: 3px 10px; }
+      .card.product:first-of-type .sub { font-size: 12.5px; padding: 7px 11px; max-width: 52ch; -webkit-line-clamp: 2; }
       .card.product:first-of-type .cta,
       .card.product:first-of-type .txt::after {
-        margin-top: 6px;
-        padding: 12px 20px;
+        margin-top: 4px;
+        padding: 10px 18px;
         align-self: flex-start;
         border-top: 0;
         border-radius: 999px;
         background: var(--ink);
         color: #FFF8E4;
-        font-size: 13px;
+        font-size: 12.5px;
       }
-      .card.product:first-of-type:hover .cta { background: var(--lemon); color: #3B2C00; }
       .card.product:first-of-type .cta .cta-ico { color: currentColor; }
-      .card.product:first-of-type .tag { left: auto; right: 16px; bottom: 16px; }
+      @media (hover: hover) {
+        .card.product:first-of-type:hover .cta { background: var(--lemon); color: #3B2C00; }
+      }
+
+      .grid-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .card.channel { padding: 14px 16px; border-radius: var(--r); min-height: 80px; }
+      .card.channel .ico { width: 44px; height: 44px; border-radius: 13px; font-size: 19px; }
+      .card.channel .title { font-size: 14.5px; }
+      .card.channel .sub { font-size: 12px; }
       .foot-row { flex-direction: row; align-items: center; justify-content: space-between; }
     }
 
+    /* 프로필 가로 배치 (아바타 | 이름 | 소개글) */
+    @media (min-width: 760px) {
+      .profile-top {
+        grid-template-columns: auto auto minmax(0, 1fr);
+        grid-template-areas: "avatar id body";
+        gap: 8px 20px;
+      }
+      .avatar-wrap { width: 60px; padding: 2.5px; }
+      .profile-body { gap: 2px; }
+    }
+
+    /* 5채널: 한 줄 균형 그리드 (아이콘 + 이름 + 핸들) */
     @media (min-width: 900px) {
-      .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 18px; align-items: stretch; }
-      .profile, .principles { height: 100%; }
+      .badges { gap: 8px; }
+      .badge {
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 11px;
+        border-radius: 14px;
+        text-align: left;
+        font-size: 13px;
+        letter-spacing: -0.02em;
+      }
+      .badge .ico { width: 28px; height: 28px; border-radius: 9px; font-size: 14px; }
+      .badge .txt { align-items: flex-start; }
+      .badge .lbl { font-size: 13px; }
+      .badge .handle { display: block; }
 
+      .principles-bar { flex-wrap: nowrap; gap: 8px; padding-top: 10px; }
+      .principles-head { display: block; flex: 0 0 auto; }
+      .principles-head h2 {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        color: var(--ink-2);
+        white-space: nowrap;
+      }
+      .principles-head h2 span { color: var(--lemon-ink); }
+      .principles-bar ol { display: flex; flex: 0 1 auto; gap: 6px; }
+      .principles-bar li {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .principles-bar li b { font-size: 10px; }
 
-      .grid-channels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .grid-channels .card:first-of-type { grid-column: span 2; }
-      .card.channel { min-height: 92px; }
+      .hero-stats { display: flex; align-items: center; gap: 6px; margin-left: auto; flex: 0 0 auto; }
+      .hero-stats div {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 5px;
+        padding: 5px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.6);
+        white-space: nowrap;
+      }
+      .hero-stats b {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+      }
+      .hero-stats span { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+
+      .grid-channels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     }
 
     @media (min-width: 1024px) {
-      .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-      .sec-head { margin-bottom: 20px; }
+      .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     }
 
     @media (max-width: 619px) {
       .sticky-ad { display: flex; }
       body { padding-bottom: calc(52px + env(safe-area-inset-bottom)); }
-      .sec-note { display: none; }
-      .card.product:first-of-type .thumb { aspect-ratio: 4 / 3; }
-      .kicker { font-size: 9.5px; letter-spacing: 0.12em; }
-      .profile { gap: 15px; padding: 20px 18px; }
-      .profile-id .kicker { margin-bottom: 4px; white-space: nowrap; }
-      .hero-name { font-size: 32px; letter-spacing: -0.05em; display: block; }
-      .hero-name .at { display: block; font-size: 11px; margin-top: 4px; }
-      .hero-name .sep { display: none; }
-      .badge .handle { display: none; }
-      .badge { padding: 7px 12px; font-size: 12px; }
-      .bio { font-size: 15px; }
-      .note-line { padding-top: 12px; }
-      .principles { padding: 20px 18px; }
-
-      /* 모바일: 상품을 먼저 보여 주고 원칙 카드는 그리드 뒤로 */
-      main.wrap { display: flex; flex-direction: column; }
-      .hero { display: contents; }
-      .profile { order: 1; margin-top: 20px; }
-      #picks { order: 2; }
-      .principles { order: 3; margin-top: 34px; }
-      .sec-channels { order: 4; }
-      .foot { order: 5; }
+      .kicker { font-size: 9px; letter-spacing: 0.12em; }
+      .sec-head { margin-bottom: 8px; }
+      .result-bar { margin-bottom: 8px; }
+      .grid-note { margin-top: 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1079,64 +1199,63 @@
       LEMON HARU
     </a>
     <span class="mast-meta">자취 가성비 꿀템 &amp; OOTD · Winter 2026</span>
-    <span class="mast-tag" aria-hidden="true"><b id="pick-count">07</b> PICKS</span>
+    <span class="mast-tag" aria-hidden="true"><b id="pick-count">11</b> PICKS</span>
   </div>
 </header>
 
 <main class="wrap">
 
-  <!-- ============ HERO ============ -->
+  <!-- ============ HERO (슬림 1패널) ============ -->
   <section class="hero" aria-label="레몬하루 소개">
     <article class="panel profile reveal">
       <div class="profile-top">
         <div class="avatar-wrap">
-          <img class="avatar" src="avatar.jpg" alt="레몬 프로필 사진" width="110" height="110" />
+          <img class="avatar" src="avatar.jpg" alt="레몬 프로필 사진" width="60" height="60" />
         </div>
         <div class="profile-id">
           <p class="kicker"><span class="dot"></span>Self-funded notes · Vol.01</p>
           <h1 class="hero-name"><span class="name">레몬</span><span class="sep" aria-hidden="true">·</span><span class="at">@lemon.haru</span></h1>
         </div>
+        <div class="profile-body">
+          <p class="bio">돈 아끼려다 실패한 건 걸러내고, 진짜 잘 산 것만 기록하는 자취생 🍋</p>
+          <p class="bio-sub">월세 빼고 남은 돈으로 사본 내돈내산 꿀템 · 데일리룩만 모아둡니다</p>
+        </div>
       </div>
 
-      <div class="profile-body">
-        <p class="bio">돈 아끼려다 실패한 건 걸러내고, 진짜 잘 산 것만 기록하는 자취생 🍋</p>
-        <p class="bio-sub">월세 빼고 남은 돈으로 사본 내돈내산 꿀템 · 데일리룩만 모아둡니다</p>
-      </div>
+      <nav class="link-grid" aria-label="레몬 채널 바로가기">
+        <ul class="badges">
+          <li><a class="badge primary" href="https://cshop.naver.com/lemondeal" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🛒</span><span class="txt"><span class="lbl">크리에이터샵</span><span class="handle">역대가 기록장</span></span></a></li>
+          <li><a class="badge" href="https://www.youtube.com/@lemons_pick" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">▶️</span><span class="txt"><span class="lbl">유튜브</span><span class="handle">@lemons_pick</span></span></a></li>
+          <li><a class="badge" href="https://www.instagram.com/lemon.haru" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">📸</span><span class="txt"><span class="lbl">인스타</span><span class="handle">@lemon.haru</span></span></a></li>
+          <li><a class="badge" href="https://blog.naver.com/lemon111-" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">📝</span><span class="txt"><span class="lbl">블로그</span><span class="handle">레몬딜</span></span></a></li>
+          <li><a class="badge" href="https://lemondeal.tistory.com/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🍋</span><span class="txt"><span class="lbl">티스토리</span><span class="handle">생활절약</span></span></a></li>
+        </ul>
+      </nav>
 
-      <ul class="badges" aria-label="레몬 채널 바로가기">
-        <li><a class="badge" href="https://cshop.naver.com/lemondeal" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🛒</span>크리에이터샵 <span class="handle">역대가 기록장</span></a></li>
-        <li><a class="badge" href="https://www.youtube.com/@lemons_pick" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">▶️</span>유튜브 <span class="handle">@lemons_pick</span></a></li>
-        <li><a class="badge" href="https://www.instagram.com/lemon.haru" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">📸</span>인스타 <span class="handle">@lemon.haru</span></a></li>
-        <li><a class="badge" href="https://blog.naver.com/lemon111-" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">📝</span>블로그 <span class="handle">레몬딜</span></a></li>
-        <li><a class="badge" href="https://lemondeal.tistory.com/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🍋</span>티스토리</a></li>
-      </ul>
+      <div class="principles-bar" aria-labelledby="sec-principles">
+        <div class="principles-head">
+          <h2 id="sec-principles">레몬의 기록 원칙 <span>3</span></h2>
+        </div>
+        <ol>
+          <li><b>01</b> 사서 써본 것만 적습니다</li>
+          <li><b>02</b> 아쉬운 점도 같이 적습니다</li>
+          <li><b>03</b> 가격은 그때 기준으로 적습니다</li>
+        </ol>
+        <div class="hero-stats" aria-label="기록 현황">
+          <div><b id="stat-items">11</b><span>기록한 템</span></div>
+          <div><b id="stat-channels">05</b><span>채널</span></div>
+        </div>
+      </div>
 
       <p class="note-line">이 페이지의 링크 중 일부는 쿠팡 파트너스 활동 링크예요. 결론은 그대로, 가격만 바뀝니다. <a href="#notice">전체 고지 보기</a></p>
     </article>
-
-    <aside class="panel principles reveal" aria-labelledby="sec-principles">
-      <div>
-        <p class="kicker"><span class="dot"></span>How I record</p>
-        <h2 id="sec-principles">레몬의 기록 원칙 <span>3</span></h2>
-      </div>
-      <ol>
-        <li><b>01</b> 사서 써본 것만 적습니다</li>
-        <li><b>02</b> 아쉬운 점도 같이 적습니다</li>
-        <li><b>03</b> 가격은 그때 기준으로 적습니다</li>
-      </ol>
-      <p class="small">싼 게 다 좋은 건 아니라서, <b>단점 한 줄</b>은 꼭 남겨둡니다. 사진은 실제 제품 사진만 씁니다.</p>
-      <div class="mini-stats">
-        <div><b id="stat-items">07</b><span>기록한 템</span></div>
-        <div><b id="stat-channels">05</b><span>채널</span></div>
-      </div>
-    </aside>
   </section>
 
   <!-- ============ SELECTION ============ -->
   <section class="section" id="picks" aria-labelledby="sec-picks">
     <div class="sec-head reveal">
       <div class="titles">
-        <p class="kicker"><span class="dot"></span>Selection · <span id="sel-count">07</span></p>
+        <p class="kicker"><span class="dot"></span>Selection · <span id="sel-count">11</span></p>
         <h2 class="sec-title" id="sec-picks">이번 주 셀렉션</h2>
       </div>
       <span class="sec-note">가장 최근에 산 것부터</span>
@@ -1144,7 +1263,7 @@
 
     <div class="toolbar reveal">
       <div class="chips" role="group" aria-label="카테고리 필터">
-        <button class="chip" type="button" data-cat="all" aria-pressed="true">전체 <span class="n" data-count="all">07</span></button>
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">전체 <span class="n" data-count="all">11</span></button>
         <button class="chip" type="button" data-cat="living" aria-pressed="false">자취템 <span class="n" data-count="living">00</span></button>
         <button class="chip" type="button" data-cat="ootd" aria-pressed="false">OOTD <span class="n" data-count="ootd">00</span></button>
         <button class="chip" type="button" data-cat="kitchen" aria-pressed="false">주방 <span class="n" data-count="kitchen">00</span></button>
@@ -1341,7 +1460,7 @@
         </span>
         <span class="arrow" aria-hidden="true">›</span>
       </a>
-      <a class="card channel reveal" href="https://cshop.naver.com/lemondeal" target="_blank" rel="noopener noreferrer" style="border-color: rgba(246, 198, 23, 0.55); background: linear-gradient(150deg, #FFFDF2 0%, #FFF4CE 100%);">
+      <a class="card channel accent reveal" href="https://cshop.naver.com/lemondeal" target="_blank" rel="noopener noreferrer">
         <span class="ico" aria-hidden="true">🛒</span>
         <span class="txt">
           <span class="title">크리에이터샵 · 역대가 기록장</span>
@@ -1365,14 +1484,6 @@
         </span>
         <span class="arrow" aria-hidden="true">›</span>
       </a>
-      <a class="card channel reveal" href="tools/year-end-calc.html">
-        <span class="ico" aria-hidden="true">🧮</span>
-        <span class="txt">
-          <span class="title">2026 연말정산 카드공제 계산기</span>
-          <span class="sub">총급여·카드 사용액 넣으면 예상 공제액 계산</span>
-        </span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
       <a class="card channel reveal" href="https://lemondeal.tistory.com/" target="_blank" rel="noopener noreferrer">
         <span class="ico" aria-hidden="true">🍋</span>
         <span class="txt">
@@ -1381,10 +1492,17 @@
         </span>
         <span class="arrow" aria-hidden="true">›</span>
       </a>
+      <a class="card channel reveal" href="tools/year-end-calc.html">
+        <span class="ico" aria-hidden="true">🧮</span>
+        <span class="txt">
+          <span class="title">2026 연말정산 카드공제 계산기</span>
+          <span class="sub">총급여·카드 사용액 넣으면 예상 공제액 계산</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
     </div>
   </section>
 
-  <!-- ============ FOOTER ============ -->
   <footer class="foot">
     <div class="notice reveal" id="notice">
       <span class="ad-chip">광고 안내</span>
